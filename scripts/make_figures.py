@@ -37,6 +37,7 @@ if _SKILL:
 QA_DIR = os.environ.get("FIG_QA_DIR")  # where to write alignment JSON, if set
 
 mpl.rcParams.update({
+    "svg.hashsalt": "rewrite-drift-audit",
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "mathtext.fontset": "custom",
@@ -98,8 +99,9 @@ def panel_title(ax, letter, title, note=None):
 def save_all(fig, name):
     """Write the figure as PDF, SVG and a 200 dpi PNG."""
     os.makedirs(OUT, exist_ok=True)
-    fig.savefig(os.path.join(OUT, f"{name}.pdf"))
-    fig.savefig(os.path.join(OUT, f"{name}.svg"))
+    # No timestamps and a fixed hash salt, so rebuilding gives identical files.
+    fig.savefig(os.path.join(OUT, f"{name}.pdf"), metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(os.path.join(OUT, f"{name}.svg"), metadata={"Date": None})
     fig.savefig(os.path.join(OUT, f"{name}.png"), dpi=200)
 
 
