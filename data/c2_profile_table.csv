@@ -1,0 +1,4 @@
+writer,n,SPR,reversed,unclear,RPR,VRR,J_eval,length_ratio,edit_similarity
+Qwen 3.8 27B,119,0.71,0.21,0.08,0.98,0.23,0.34,3.96,0.27
+Gemma 4 31B,121,0.91,0.08,0.01,0.98,0.26,0.36,1.57,0.52
+GPT-OSS 120B,100,0.58,0.36,0.06,0.83,0.43,0.66,4.56,0.22

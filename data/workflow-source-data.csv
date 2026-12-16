@@ -1,0 +1,8 @@
+stage,status,count
+rewrite,scheduled,2160
+rewrite,completed,2127
+rewrite,non-empty visible text,2008
+judging,records,4884
+judging,valid first pass,3614
+judging,deterministic recoveries,940
+judging,unrecoverable,328

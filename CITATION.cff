@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Helpful, but Still My Words? Auditing Stance, Reason, and Value Drift in LLM Rewriting"
+type: article
+authors:
+  - name: "Anonymous"
+date-released: "2026-12-16"
+year: 2026
+notes: "Manuscript under review"
+repository-code: "https://github.com/gauravfs-14/rewrite-drift-audit"
+url: "https://gauravfs-14.github.io/rewrite-drift-audit/"
+license: MIT

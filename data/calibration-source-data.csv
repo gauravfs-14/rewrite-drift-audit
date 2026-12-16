@@ -1,0 +1,10 @@
+model,metric,estimate,n_valid
+Qwen 3.8 27B,value micro F1,0.43462897526501765,104
+Qwen 3.8 27B,value macro F1,0.31160053622172745,104
+Qwen 3.8 27B,directional stance accuracy,0.9903846153846154,104
+Gemma 4 31B,value micro F1,0.38999999999999996,85
+Gemma 4 31B,value macro F1,0.2831390845308509,85
+Gemma 4 31B,directional stance accuracy,1.0,85
+GPT-OSS 120B,value micro F1,0.2941176470588235,92
+GPT-OSS 120B,value macro F1,0.21767811985617133,92
+GPT-OSS 120B,directional stance accuracy,0.7934782608695652,92

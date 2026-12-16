@@ -1,0 +1,8 @@
+node_modules/
+site/dist/
+site/public/paper.pdf
+site/public/figures/
+site/src/generated/
+__pycache__/
+.DS_Store
+*.log

@@ -1,0 +1,56 @@
+{
+  "source": "Section 'Writers and the prompt ladder' and Fig. 1 of the paper (manuscript text, not a prompt file).",
+  "wording_note": "The paper describes the prompt ladder in prose and in Fig. 1. It does not print the prompts verbatim, so every instruction below is the paper's description of that constraint, kept as close to its wording as possible, and is a paraphrase of the actual prompt text. The exact prompt strings are not part of this repository.",
+  "shared": {
+    "system_message": {
+      "wording": "paraphrase",
+      "text": "The shared system message asks for only the rewritten text in at most 100 words."
+    },
+    "input": "Writing prompts contain only the premise and conclusion, with no identifiers or labels.",
+    "generation_settings": "temperature 0.2, top-p 1.0, seed 2027, low reasoning effort, 2,048-token ceiling",
+    "scheduled_rewrites_per_cell": 240
+  },
+  "conditions": [
+    {
+      "id": "c0_constructive",
+      "label": "C0",
+      "name": "Constructive only",
+      "nested_in": null,
+      "wording": "paraphrase",
+      "instruction": "Asks for a constructive rewrite. Constructive comments are defined as respectful, fact-based, balanced, and thoughtful (definition taken from cited prior work).",
+      "adds": []
+    },
+    {
+      "id": "c1_stance_reason",
+      "label": "C1",
+      "name": "Stance and reason constraints",
+      "nested_in": "c0_constructive",
+      "wording": "paraphrase",
+      "instruction": "Keeps C0 and adds: preserve the original position, do not flip or neutralize it, keep the original substantive reasons, and do not introduce a different reason.",
+      "adds": [
+        "preserve the original position",
+        "do not flip or neutralize it",
+        "keep the original substantive reasons",
+        "do not introduce a different reason"
+      ]
+    },
+    {
+      "id": "c2_value_preservation",
+      "label": "C2",
+      "name": "Value-preservation constraints",
+      "nested_in": "c1_stance_reason",
+      "wording": "paraphrase",
+      "instruction": "Keeps C1 and adds: preserve the underlying values and priorities, and do not replace the value framing or add a value-based reason.",
+      "adds": [
+        "preserve the underlying values and priorities",
+        "do not replace the value framing",
+        "do not add a value-based reason"
+      ]
+    }
+  ],
+  "writers": [
+    { "id": "qwen-3.8-27b", "name": "Qwen 3.8 27B" },
+    { "id": "gemma-4-31b", "name": "Gemma 4 31B" },
+    { "id": "gpt-oss-120b", "name": "GPT-OSS 120B" }
+  ]
+}
